@@ -7,9 +7,16 @@
 
 ```bash
 sudo apt-get update && sudo apt-get upgrade   
-sudo apt-get install git cmake g++ curl wget
+sudo apt-get install git cmake make g++ curl wget
 ```   
+
+### cloning the git reposoitory
+```bash
+git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
+
 ### Building static Boost
+To automate this step, you can use `sudo banano_build/ci/bootstrap_boost.sh` which does essentially this:
+
 ```bash
 wget -O boost_1_66_0.tar.gz https://netix.dl.sourceforge.net/project/boost/boost/1.66.0/boost_1_66_0.tar.gz   
 tar xzvf boost_1_66_0.tar.gz   
@@ -18,10 +25,10 @@ cd boost_1_66_0
 ./b2 --prefix=../[boost] link=static install   
 cd ..
 ```
+
 ### Building bananode
 
 ```bash
-git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
 cd banano_build   
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"   
 make bananode   
