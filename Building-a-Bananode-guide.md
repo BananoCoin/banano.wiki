@@ -10,7 +10,7 @@ sudo apt-get update && sudo apt-get upgrade
 sudo apt-get install git cmake make g++ curl wget
 ```   
 
-### cloning the git reposoitory
+### Cloning the Bananode's git repository
 ```bash
 git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
 ```
