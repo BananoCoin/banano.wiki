@@ -28,7 +28,7 @@ make bananode
 cp bananode ../bananode && cd .. && ./bananode --diagnostics
 ```
 
-# CentOS 7
+# CentOS 7  (fails with c++: error: unrecognized command line option ‘-std=c++14’)
 
 ### Dependency Build Instructions 
 
