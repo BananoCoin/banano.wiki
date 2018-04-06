@@ -13,6 +13,7 @@ sudo apt-get install git cmake make g++ curl wget
 ### cloning the git reposoitory
 ```bash
 git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
+```
 
 ### Building static Boost
 To automate this step, you can use `sudo banano_build/ci/bootstrap_boost.sh` which does essentially this:
