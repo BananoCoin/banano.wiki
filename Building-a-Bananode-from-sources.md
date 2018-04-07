@@ -33,8 +33,11 @@ cd ..
 cd banano_build   
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"   
 make bananode   
-cp bananode ../bananode && cd .. && ./bananode --diagnostics
+
 ```
+To copy the binaries into the parent folder and see if they are working, you can use `cp bananode ../bananode && cd .. && ./bananode --diagnostics`
+
+To start the node daemon in the background, use `nohup ./bananode --daemon &`
 
 # CentOS 7  (fails with c++: error: unrecognized command line option ‘-std=c++14’)
 
