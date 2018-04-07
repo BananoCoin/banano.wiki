@@ -35,9 +35,10 @@ cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"
 make bananode   
 
 ```
-To copy the binaries into the parent folder and see if they are working, you can use `cp bananode ../bananode && cd .. && ./bananode --diagnostics`
+To copy the binaries into the parent folder and see if they are working, you can use 
+`cp bananode ../bananode && cd .. && ./bananode --diagnostics`
 
-To start the node daemon in the background, use `nohup ./bananode --daemon &`
+To start the node daemon in the background, use `nohup ./bananode --daemon &`, but beforehand you might want to edit the config.json in `Banano/config.json` to accept RPC calls and to change the default RPC port. 
 
 # CentOS 7  (fails with c++: error: unrecognized command line option ‘-std=c++14’)
 
