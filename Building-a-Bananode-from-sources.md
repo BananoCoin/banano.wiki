@@ -50,8 +50,6 @@ You'll need at least 2GB Ram for a successful compile this, or a generous swap f
 
 # OSX
 
-OSX
-
 ```export CPLUS_INCLUDE_PATH=/usr/include/python2.7
 git clone https://github.com/BananoCoin/banano.git
 cd banano
@@ -59,6 +57,7 @@ sh ci/bootstrap_boost.sh
 git submodule update --init --recursive
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"
 make
-./bananode --daemon```
+./bananode --daemon
+```
 
 data will be stored in ~/Library/Banano
