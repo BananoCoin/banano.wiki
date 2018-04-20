@@ -31,6 +31,10 @@ cd ..
 
 ```bash
 cd banano_build   
+
+git submodule init  
+git submodule update
+
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"   
 make bananode   
 
