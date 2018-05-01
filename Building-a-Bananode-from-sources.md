@@ -39,6 +39,8 @@ make bananode
 
 ```
 
+
+
 To copy the binaries into the parent folder and see if they are working, you can use 
 `cp bananode ../bananode && cd .. && ./bananode --diagnostics`
 
@@ -46,7 +48,27 @@ To start the node daemon in the background, use `nohup ./bananode --daemon &`, b
 
 # CentOS 7  
 
-fails with c++: error: unrecognized command line option ‘-std=c++14’
+You need to install a custom repository or this will fail with c++: error: unrecognized command line option ‘-std=c++14’
+
+```bash
+sudo yum -y check-update   
+sudo yum -y install git curl wget bzip2 python-devel 
+
+sudo yum -y install centos-release-scl
+sudo yum -y install devtoolset-7
+scl enable devtoolset-7 bash
+
+sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+sudo yum install -y cryptopp cryptopp-devel
+
+```
+Tools that should also be installed by now: gcc gcc-c++  libstdc++-static make cmake
+
+If a build fails, delete these temporary files before you try again
+```
+rm -rf CmakeCache.txt   if it fails
+rm -rf CMakeFiles
+```
 
 # Digital Ocean Droplet ($5/Month 1GB Ram, 1 Core, 25Gb SSD)
 
