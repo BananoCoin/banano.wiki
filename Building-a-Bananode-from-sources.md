@@ -58,7 +58,7 @@ You need to install a custom repository or this will fail with c++: error: unrec
 
 ```bash
 sudo yum -y check-update   
-sudo yum -y install git curl wget bzip2 python-devel 
+sudo yum -y install git curl wget bzip2 python-devel cmake
 
 sudo yum -y install centos-release-scl
 sudo yum -y install devtoolset-7
@@ -68,7 +68,7 @@ sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.
 sudo yum install -y cryptopp cryptopp-devel
 ```
 
-Tools that should also be installed by now: gcc gcc-c++  libstdc++-static make cmake
+Tools that are included in the above package: gcc gcc-c++  libstdc++-static make
 
 # Digital Ocean Droplet ($5/Month 1GB Ram, 1 Core, 25Gb SSD)
 
