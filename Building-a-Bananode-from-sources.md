@@ -38,13 +38,19 @@ cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"
 make bananode   
 
 ```
-
-
+You can also add custom cmake flags like ` -DACTIVE_NETWORK=banano_test_network `
 
 To copy the binaries into the parent folder and see if they are working, you can use 
 `cp bananode ../bananode && cd .. && ./bananode --diagnostics`
 
 To start the node daemon in the background, use `nohup ./bananode --daemon &`, but beforehand you might want to edit the config.json in `Banano/config.json` to accept RPC calls and to change the default RPC port. 
+
+
+If a build fails, delete these temporary files before you try again
+```
+rm -rf CmakeCache.txt
+rm -rf CMakeFiles
+```
 
 # CentOS 7  
 
@@ -60,15 +66,9 @@ scl enable devtoolset-7 bash
 
 sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 sudo yum install -y cryptopp cryptopp-devel
-
 ```
+
 Tools that should also be installed by now: gcc gcc-c++  libstdc++-static make cmake
-
-If a build fails, delete these temporary files before you try again
-```
-rm -rf CmakeCache.txt   if it fails
-rm -rf CMakeFiles
-```
 
 # Digital Ocean Droplet ($5/Month 1GB Ram, 1 Core, 25Gb SSD)
 
