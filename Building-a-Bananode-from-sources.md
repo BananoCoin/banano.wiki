@@ -7,7 +7,7 @@
 
 ```bash
 sudo apt-get update && sudo apt-get upgrade   
-sudo apt-get install git cmake make g++ curl wget
+sudo apt-get install -y git cmake make g++ curl wget python-dev
 ```   
 
 ### Cloning the Bananode's git repository
@@ -32,13 +32,13 @@ cd ..
 ```bash
 cd banano_build   
 
-git submodule init  
-git submodule update
+git submodule update --init --force --recursive
 
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"   
 make bananode   
 
 ```
+
 To copy the binaries into the parent folder and see if they are working, you can use 
 `cp bananode ../bananode && cd .. && ./bananode --diagnostics`
 
