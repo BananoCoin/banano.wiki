@@ -16,8 +16,6 @@ git clone --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
 
 ### Building static Boost
-To automate this step, you can use `sudo banano_build/ci/bootstrap_boost.sh` which does essentially this:
-
 ```bash
 wget -O boost_1_66_0.tar.gz https://netix.dl.sourceforge.net/project/boost/boost/1.66.0/boost_1_66_0.tar.gz   
 tar xzvf boost_1_66_0.tar.gz   
@@ -73,6 +71,36 @@ Tools that are included in the above package: gcc gcc-c++  libstdc++-static make
 # Digital Ocean Droplet ($5/Month 1GB Ram, 1 Core, 25Gb SSD)
 
 You'll need at least 2GB Ram for a successful compile this, or a generous swap file. 
+
+sudo fallocate -l 2G /swapfile  
+sudo chmod 600 /swapfile  
+sudo mkswap /swapfile  
+sudo swapon /swapfile
+
+sudo apt-get update  
+sudo apt-get install g++ make cmake -y
+
+wget -O boost_1_66_0.tar.gz https://dl.bintray.com/boostorg/release/1.66.0/source/boost_1_66_0.tar.gz  
+tar xzvf boost_1_66_0.tar.gz  
+cd boost_1_66_0  
+./bootstrap.sh  
+./b2 --prefix=../[boost] link=static install  
+cd ..
+
+git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
+cd banano_build/
+
+git submodule update --init --force --recursive
+
+cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles" 
+ 
+make bananode
+
+./bananode --daemon
+
+# check block count  
+./bananode --debug_block_count
+
 
 # OSX
 
