@@ -109,7 +109,7 @@ git clone https://github.com/BananoCoin/banano.git
 cd banano
 sh ci/bootstrap_boost.sh
 git submodule update --init --recursive
-cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"
+cmake -DBOOST_ROOT=/usr/local/boost/ -G "Unix Makefiles"
 make
 ./bananode --daemon
 ```
