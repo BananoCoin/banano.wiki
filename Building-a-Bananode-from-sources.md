@@ -1,7 +1,6 @@
-
 ***
 
-# Ubuntu 16.04 LTS Server, Ubuntu 16.10+, Debian 8 Jessie, Debian 9 Stretch
+# Ubuntu 16.04 and 18.04 Server, Debian 8 & 9 
 
 ### Dependency Build Instructions 
 
@@ -16,12 +15,15 @@ git clone --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
 
 ### Building static Boost
+
+To automate this step, you can use `sudo banano_build/ci/bootstrap_boost.sh  --m` (the optional 'minimum' flag reduces compilation time but may break Boost for other use cases than building the bananode) which does essentially this:
+
 ```bash
 wget -O boost_1_66_0.tar.gz https://netix.dl.sourceforge.net/project/boost/boost/1.66.0/boost_1_66_0.tar.gz   
 tar xzvf boost_1_66_0.tar.gz   
 cd boost_1_66_0   
 ./bootstrap.sh --with-libraries=filesystem,iostreams,log,program_options,thread   
-./b2 --prefix=../[boost] link=static install   
+./b2 --prefix=/usr/local/boost link=static install   
 cd ..
 ```
 
@@ -32,16 +34,18 @@ cd banano_build
 
 git submodule update --init --force --recursive
 
-cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"   
+cmake -DBOOST_ROOT=/usr/local/boost/ -G "Unix Makefiles"   
 make bananode   
 
 ```
-You can also add custom cmake flags like ` -DACTIVE_NETWORK=banano_test_network `
+Optional: You can also add custom cmake flags like ` -DACTIVE_NETWORK=banano_test_network ` if you want to run a private testnet. 
 
 To copy the binaries into the parent folder and see if they are working, you can use 
 `cp bananode ../bananode && cd .. && ./bananode --diagnostics`
+This will also create the `/root/Banano` folder that will contain all specific data. If you want to use a different folder, you can add a custom `--data_path /root/Banano` parameter each time you run bananode. 
 
 To start the node daemon in the background, use `nohup ./bananode --daemon &`, but beforehand you might want to edit the config.json in `Banano/config.json` to accept RPC calls and to change the default RPC port. 
+Nohup helps to continue running the script in background even after you log out from shell. The ampersand creates a subshell. 
 
 
 If a build fails, delete these temporary files before you try again
@@ -68,35 +72,14 @@ sudo yum install -y cryptopp cryptopp-devel
 
 Tools that are included in the above package: gcc gcc-c++  libstdc++-static make
 
-# Digital Ocean Droplet ($5/Month 1GB Ram, 1 Core, 25Gb SSD)
+# compiling on low end VPS
 
-You'll need at least 2GB Ram for a successful compile this, or a generous swap file. 
+You'll need either 2GB Ram for a successful compile, or a generous swap file: 
 
 sudo fallocate -l 2G /swapfile  
 sudo chmod 600 /swapfile  
 sudo mkswap /swapfile  
 sudo swapon /swapfile
-
-sudo apt-get update  
-sudo apt-get install g++ make cmake -y
-
-wget -O boost_1_66_0.tar.gz https://dl.bintray.com/boostorg/release/1.66.0/source/boost_1_66_0.tar.gz  
-tar xzvf boost_1_66_0.tar.gz  
-cd boost_1_66_0  
-./bootstrap.sh  
-./b2 --prefix=../[boost] link=static install  
-cd ..
-
-git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
-cd banano_build/
-
-git submodule update --init --force --recursive
-
-cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles" 
- 
-make bananode
-
-./bananode --daemon
 
 # check block count  
 ./bananode --debug_block_count
@@ -113,5 +96,7 @@ cmake -DBOOST_ROOT=/usr/local/boost/ -G "Unix Makefiles"
 make
 ./bananode --daemon
 ```
+
+To shorten boost build time, you can add `--m` after bootstrap_boost.sh, but you may break boost for other use cases then. 
 
 data will be stored in ~/Library/Banano
