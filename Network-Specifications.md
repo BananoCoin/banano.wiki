@@ -72,4 +72,4 @@ It may also include: wallets.ldb-lock data.ldb-lock snapshot.ldb
 
 ## Magic Packets
 
-To avoid clashing with NANO nodes, the network sets a Banano header for each packet. Banano uses `BX` for the mainnet (NANO: RC). Conflicting 
+To avoid clashing with NANO nodes, the network sets a Banano header for each packet. Banano uses `BX` for the mainnet (NANO: RC). 
