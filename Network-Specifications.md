@@ -1,38 +1,64 @@
 ## Units
+
 Internally, the node uses 'RAW' as the smallest unit. 
+
 1 Banano is 10^29 RAW (100000000000000000000000000000)
+
 1 Banoshi is 10^27 RAW (1000000000000000000000000000)
+
 1 Banano is 100 Banoshi
+
 Blocks with 1 RAW transaction size will be completely valid and will be processed by all nodes, but by default, wallets will not process _incoming _transactions smaller than 1 Banoshi, and some wallets are not intended to _send _small fractions of Banano.
 
+
 ## Default ports
+
 Node-to-node communication: 7071 (TCP and UDP)
+
 RPC: 7072 (TCP, disabled by default)
+
 IPC: 7073 
 
+
 ## Hardware requirements for nodes
+
 SSD storage is highly recommended. 1GB of RAM will work, but 2GB+ are recommended. 2 or more cpu cores are recommended.
 
+
 ## Querying the node
+
 In order to communicate with the Node, you can use CURL with json-strings on the RPC port, or you can use a custom IPC wrapper, or [CLI parameters](https://github.com/nanocurrency/raiblocks/wiki/Command-line-interface) for a small set of operations. The capabilities do not completely overlap. For a list of all important RPC commands, go to [the NANO RPC guide](https://github.com/nanocurrency/raiblocks/wiki/RPC-protocol). Commands involving NANO units will not work on the Banano network however.
 
+
 ## Addresses
+
 Banano addresses start with either ban_1 or ban_3, and they are 64 characters long. The last 8 characters are a checksum. So it's virtually impossible to send Banano to nonexistent addresses unvoluntarily.
+
 Banano addresses are all-lowercase, and the Base32 table does not contain the characters 0,2,L,V
+
 You do not necessarily need a node to generate addresses, if you have a cryptographic library in your desired language. There also is a [client-side paperwallet generator](https://banano.cc/paperwallet/) and a [vanity generator](https://github.com/BananoCoin/banano-vanity).
 
+
 ## Blocks
+
 By default, a node will download the complete block lettuce, so you can query the node for other peoples' accounts. To see the current local block count, use `curl -g -d '{ "action": "block_count" }' '[::1]:7072'` which will output e.g.
 `{ "count": "3882630", "unchecked": "0" }`. A complete synchronisation should only take a couple of minutes. 
 
+
 Block generation, hashing and signing works the same as NANO. The purpose of a block (send/receive/...) is mainly determined by the difference of the balance when compared to its predecessor. For a detailed graphic guide on how a block is built, go to [the Nanoo.tools website](https://nanoo.tools/state-blocks-guide)
+
 Keep in mind that blocks do not contain timestamp consensus. As of node V18 however, the node will internally record the block discovery timestamp.
 
+
 ## Proof of Work
+
 For each transaction, you will need to calculate a nonce that exceeds the target threshold of after concatenating it with the previous block's hash (or the account's public key if it's the first block) and hashing it afterwards. The minimum threshold for Banano is ff ff fe 00 00 00 00 00 (Nano: ff ff ff c0 00 00 00 00 which is 8 times more work on average). You can outsource work generation to a cluster of servers or the users if you want. For standard applications, outsourcing is not necessary. 
 
+
 ## Directories
+
 As of V.18, the default directory for node configuration, logs, blockchain and wallet data is `~/BananoData` . You can override this with a special parameter `nohup ./bananode --daemon --data_path /root/mybananodedir &`
+
 config.json contains 
 * config.json
 * log folder (logging detail can be adjusted in config.json)
@@ -41,5 +67,7 @@ config.json contains
 * wallet.ldb (contains your private keys. It's unencrypted if you didn't set a wallet password)
 It may also include: wallets.ldb-lock data.ldb-lock snapshot.ldb
 
+
 ## Magic Packets
+
 To avoid clashing with NANO nodes, the network sets a Banano header for each packet. Banano uses `BX` for the mainnet (NANO: RC). Conflicting 
