@@ -16,7 +16,7 @@ git clone --recursive https://github.com/BananoCoin/banano.git banano_build
 
 ### Building static Boost
 
-To automate this step, you can use `sudo banano_build/ci/bootstrap_boost.sh  --m` (the optional 'minimum' flag reduces compilation time but may break Boost for other use cases than building the bananode) which does essentially this:
+To automate this step, you can use `sudo banano_build/util/build_prep/bootstrap_boost.sh  --m` (the optional 'minimum' flag reduces compilation time but may break Boost for other use cases than building the bananode) which does essentially this:
 
 ```bash
 wget -O boost_1_66_0.tar.gz https://netix.dl.sourceforge.net/project/boost/boost/1.66.0/boost_1_66_0.tar.gz   
