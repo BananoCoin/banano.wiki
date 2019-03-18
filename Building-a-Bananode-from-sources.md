@@ -42,9 +42,9 @@ Optional: You can also add custom cmake flags like ` -DACTIVE_NETWORK=banano_tes
 
 To copy the binaries into the parent folder and see if they are working, you can use 
 `cp bananode ../bananode && cd .. && ./bananode --diagnostics`
-This will also create the `/root/Banano` folder that will contain all specific data. If you want to use a different folder, you can add a custom `--data_path /root/Banano` parameter each time you run bananode. 
+This will also create the `/root/BananoData` folder that will contain all specific data. If you want to use a different folder, you can add a custom `--data_path /root/BananoData` parameter each time you run bananode. 
 
-To start the node daemon in the background, use `nohup ./bananode --daemon &`, but beforehand you might want to edit the config.json in `Banano/config.json` to accept RPC calls and to change the default RPC port. 
+To start the node daemon in the background, use `nohup ./bananode --daemon &`, but beforehand you might want to edit the config.json in `BananoData/config.json` to accept RPC calls and to change the default RPC port. 
 Nohup helps to continue running the script in background even after you log out from shell. The ampersand creates a subshell. 
 
 
