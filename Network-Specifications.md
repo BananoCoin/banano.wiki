@@ -8,7 +8,7 @@ Internally, the node uses 'RAW' as the smallest unit.
 
 1 Banano is 100 Banoshi
 
-Blocks with 1 RAW transaction size will be completely valid and will be processed by all nodes, but by default, wallets will not process _incoming _transactions smaller than 1 Banoshi, and some wallets are not intended to _send _small fractions of Banano.
+Blocks with 1 RAW transaction size will be completely valid and will be processed by all nodes, but by default, wallets will not process _incoming_ transactions smaller than 1 Banoshi, and some wallets are not intended to _send_ small fractions of Banano.
 
 The maximum supply is 2^128 RAW (3 402 823 669 Banano)
 
