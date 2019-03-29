@@ -38,8 +38,18 @@ Banano addresses start with either ban_1 or ban_3, and they are 64 characters lo
 
 Banano addresses are all-lowercase, and the Base32 table does not contain the characters 0,2,L,V
 
+
+
 You do not necessarily need a node to generate addresses, if you have a cryptographic library in your desired language. There also is a [client-side paperwallet generator](https://banano.cc/paperwallet/) and a [vanity generator](https://github.com/BananoCoin/banano-vanity).
 
+Regex for checking the characters of an address: `/^ban_[13][13456789abcdefghijkmnopqrstuwxyz]{59}$/` (does not check the checksum)
+
+## Seeds and private keys
+
+A seed is used to generate multiple private keys without having to write them all down separately. The regular seeds and private keys are 64 characters long, consisting of hexadecimal characters. Regex for checking a valid seed or private key: `/^[A-F0-9]{64}$/` 
+There also are mnemonic seeds (word seeds), which are not commonly uses among Banano apps. 
+
+The BIP44/SLIP44 coin type index is "198". 
 
 ## Blocks
 
