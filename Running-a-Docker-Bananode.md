@@ -1,3 +1,5 @@
+Warning: Bananode V19 Docker release is not fully deployed yet. Be patient or compile the binaries from the sources
+
 ### Install docker
 
 The easiest way to run a node is by using our docker images. First [install docker-ce](https://docs.docker.com/install/#server).
