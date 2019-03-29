@@ -2,7 +2,7 @@
 
 # Ubuntu 16.04 and 18.04 Server, Debian 8 & 9 
 
-### Dependency Build Instructions 
+### Installing dependencies 
 
 ```bash
 sudo apt-get update && sudo apt-get upgrade   
@@ -16,7 +16,7 @@ git clone --recursive https://github.com/BananoCoin/banano.git banano_build
 
 ### Building static Boost
 
-To automate this step, you can use `sudo banano_build/util/build_prep/bootstrap_boost.sh  --m` (the optional 'minimum' flag reduces compilation time but may break Boost for other use cases than building the bananode) which does essentially this:
+To automate this step, you can use `sudo banano_build/util/build_prep/bootstrap_boost.sh  --m` (the optional m 'minimum' flag reduces compilation time but may break Boost for other use cases than building the bananode) which does essentially this:
 
 ```bash
 wget https://netix.dl.sourceforge.net/project/boost/boost/1.66.0/boost_1_66_0.tar.gz   
@@ -38,15 +38,16 @@ cmake -DBOOST_ROOT=/usr/local/boost/ -G "Unix Makefiles"
 make bananode   
 
 ```
-Optional: You can also add custom cmake flags like ` -DACTIVE_NETWORK=banano_test_network ` if you want to run a private testnet. 
+Optional: You can also add custom cmake flags like ` -DACTIVE_NETWORK=nano_test_network ` if you want to run a private testnet. 
 
 To copy the binaries into the parent folder and see if they are working, you can use 
 `cp bananode ../bananode && cd .. && ./bananode --diagnostics`
 This will also create the `/root/BananoData` folder that will contain all specific data. If you want to use a different folder, you can add a custom `--data_path /root/BananoData` parameter each time you run bananode. 
 
-To start the node daemon in the background, use `nohup ./bananode --daemon &`, but beforehand you might want to edit the config.json in `BananoData/config.json` to accept RPC calls and to change the default RPC port. 
-Nohup helps to continue running the script in background even after you log out from shell. The ampersand creates a subshell. 
+To start the node daemon in the background, use `nohup ./bananode --daemon &`, but beforehand you might want to edit the config.json in `BananoData/config.json` to `"rpc_enable": "true",` in order to accept RPC calls. You can also change the default RPC port, and enable critical commands with `"enable_control": "true",
+` if you want to use the node's wallets. If you do this, make sure that you specify the host that is allowed to access the RPC interface in the `"address"` field. Use IPv6 notation for this (e.g. `::1` for localhost, or `::ffff:115.35.63.22` for a remote host), to avoid problems.
 
+'Nohup' helps to continue running the script in background even after you log out from shell. The ampersand '&' creates a subshell. 
 
 If a build fails, delete these temporary files before you try again
 ```
