@@ -1,6 +1,11 @@
-***
-
 # Ubuntu 16.04 and 18.04 Server, Debian 8 & 9 
+
+### Recommended Hardware
+
+* Run the node in a datacenter. Most SSD VPS packages will work. 
+* 1 modern CPU core minimum. 2 or more is better.
+* 10GB Free disk space (Blockchain database is ~3GB in size at the moment)
+* 2 GB system RAM or more
 
 ### Installing dependencies 
 
