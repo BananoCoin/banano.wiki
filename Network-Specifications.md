@@ -17,9 +17,9 @@ The maximum supply is 2^128 RAW (3 402 823 669 Banano)
 
 Node-to-node communication: 7071 (TCP and UDP)
 
-RPC: 7072 (TCP, disabled by default)
+RPC: 7072 (TCP. Disabled by default)
 
-IPC: 7073 
+IPC: 7073 (Disabled by default)
 
 
 ## Hardware requirements for nodes
@@ -67,7 +67,9 @@ Keep in mind that blocks do not contain timestamp consensus. As of node V18 howe
 For each transaction, you will need to calculate a nonce that exceeds the target threshold of after concatenating it with the previous block's hash (or the account's public key if it's the first block) and hashing it afterwards. The minimum threshold for Banano is ff ff fe 00 00 00 00 00 (Nano: ff ff ff c0 00 00 00 00 which is 8 times more work on average). You can outsource work generation to a cluster of servers or the users if you want. For standard applications, outsourcing is not necessary. 
 
 
-## Directories
+## Files and directories
+
+The Bananode node unix binary is called ./bananode
 
 As of V.18, the default directory for node configuration, logs, blockchain and wallet data is `~/BananoData` . You can override this with a special parameter `nohup ./bananode --daemon --data_path /root/mybananodedir &`
 
@@ -78,7 +80,6 @@ config.json contains
 * data.ldb (contains all the block data, about 2GB after full sync)
 * wallet.ldb (contains your private keys. It's unencrypted if you didn't set a wallet password)
 It may also include: wallets.ldb-lock data.ldb-lock snapshot.ldb
-
 
 ## Magic Packets
 
