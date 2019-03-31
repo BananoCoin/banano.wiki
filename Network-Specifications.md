@@ -51,6 +51,10 @@ There also are mnemonic seeds (word seeds), which are not commonly uses among Ba
 
 The BIP44/SLIP44 coin type index is "198". 
 
+BANANO does not offer master public keys at the moment. You need to either keep the seed available, or generate a lot of addresses in advance. There also is technique called "camo banano", which is a case study at the moment, that allows the sender to generate covert child keys on behalf of the recipient.
+
+N of M multisig sending restrictions are not prossible at the moment. N of N multisig is possible, but not implemented in most wallets. 
+
 ## Blocks
 
 By default, a node will download the complete block lettuce, so you can query the node for other peoples' accounts. To see the current local block count, use `curl -g -d '{ "action": "block_count" }' '[::1]:7072'` which will output e.g.
