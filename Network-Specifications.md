@@ -77,7 +77,7 @@ The Bananode node unix binary is called ./bananode
 
 As of V.18, the default directory for node configuration, logs, blockchain and wallet data is `~/BananoData` . You can override this with a special parameter `nohup ./bananode --daemon --data_path /root/mybananodedir &`
 
-config.json contains 
+banano's data directory contains 
 * config.json
 * log folder (logging detail can be adjusted in config.json)
 * backup folder (contains a copy of the seed, auto-refreshed every 5 minutes, can be disabled completely. It's unencrypted if you didn't set a wallet password)
