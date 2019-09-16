@@ -2,15 +2,15 @@
 
 Internally, the node uses 'RAW' as the smallest unit. 
 
-1 Banano is 10^29 RAW (100000000000000000000000000000)
+1 Banano is 10^29 RAW (100000000000000000000000000000). In other words, a Banano has up to 29 digits after the decimal separator. 
 
 1 Banoshi is 10^27 RAW (1000000000000000000000000000)
 
 1 Banano is 100 Banoshi
 
-Blocks with 1 RAW transaction size will be completely valid and will be processed by all nodes, but by default, wallets will not process _incoming_ transactions smaller than 1 Banoshi, and some wallets are not intended to _send_ small fractions of Banano.
+Blocks with 1 RAW transaction size will be completely valid and will be processed by all nodes, but by default, wallets will not process _incoming_ transactions smaller than 1 Banoshi, and some wallets are not intended to _send_ small fractions of Banano. The many digits could be used for data encoding for example. 
 
-The maximum supply is 2^128 RAW (3 402 823 669 Banano)
+The maximum supply is 2^128 RAW (340282366920938463463374607431768211455 RAW = 3 402 823 669 Banano) of which some are being burnt. The burn account is ban_1burnbabyburndiscoinferno111111111111111111111111111aj49sw3w
 
 
 ## Default ports
