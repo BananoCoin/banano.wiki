@@ -21,6 +21,8 @@ RPC: 7072 (TCP. Disabled by default)
 
 IPC: 7073 (Disabled by default)
 
+Websocket: 7074 (Introduced in V20. Disabled by default)
+
 
 ## Hardware requirements for nodes
 
