@@ -1,6 +1,8 @@
+This document is a technical whitepaper. It will explain the differences between Nano and Banano and also provides some further guidance for node operators and developers but does not cover complete integration strategies. 
+
 ## Units
 
-Internally, the node uses 'RAW' as the smallest unit. 
+Internally, the node uses 'RAW' as the smallest unit, which the node will use for input&output by default. 
 
 1 Banano is 10^29 RAW (100000000000000000000000000000). In other words, a Banano has up to 29 digits after the decimal separator. 
 
@@ -8,9 +10,11 @@ Internally, the node uses 'RAW' as the smallest unit.
 
 1 Banano is 100 Banoshi
 
-Blocks with 1 RAW transaction size will be completely valid and will be processed by all nodes, but by default, wallets will not process _incoming_ transactions smaller than 1 Banoshi, and some wallets are not intended to _send_ small fractions of Banano. The many digits could be used for data encoding for example. 
+For comparison, 1 NANO is 10^30 RAW and 1 nano is 10^24 RAW. The Nano foundation currently [is about to revise](https://forum.nano.org/t/discussion-regarding-unit-names/108) these ambiguities. 
 
-The maximum supply is 2^128 RAW (340282366920938463463374607431768211455 RAW = 3 402 823 669 Banano) of which some are being burnt. The burn account is ban_1burnbabyburndiscoinferno111111111111111111111111111aj49sw3w
+Blocks with 1 RAW transaction size will be completely valid and will be processed by all nodes, but by default, wallets will not process _incoming_ transactions smaller than 1 Banano automatically, and some wallets are not intended to _send_ small fractions of Banano. The many digits could be used for data encoding for example. 
+
+The maximum initial supply is 2^128 RAW (340282366920938463463374607431768211455 RAW = 3 402 823 669 Banano) of which some are being burnt. So far, more than 307 million Banano were burnt. The burn account is ban_1burnbabyburndiscoinferno111111111111111111111111111aj49sw3w
 
 
 ## Default ports
@@ -31,11 +35,6 @@ Default NANO ports for comparison: TCP 7075, RPC 7076, IPC 7077, WS 7078
 SSD storage is highly recommended. 1GB of RAM will work, but 2GB+ are recommended. 2 or more cpu cores are recommended. Currently, the nodes will download the whole ledger history, which consumes roughly 10GB of disk space.
 
 
-## Querying the node
-
-In order to communicate with the Node, you can use CURL with json-strings on the RPC port, or you can use a custom IPC wrapper, or [CLI parameters](https://github.com/nanocurrency/raiblocks/wiki/Command-line-interface) for a small set of operations. The capabilities do not completely overlap. For a list of all important RPC commands, go to [the NANO RPC guide](https://github.com/nanocurrency/raiblocks/wiki/RPC-protocol). Commands involving NANO units will not work on the Banano network however.
-
-
 ## Addresses
 
 Banano addresses start with either ban_1 or ban_3, and they are 64 characters long. The last 8 characters are a checksum. So it's virtually impossible to send Banano to nonexistent addresses unvoluntarily.
@@ -49,10 +48,9 @@ Regex for checking the characters of an address: `/^ban_[13][13456789abcdefghijk
 
 ## Seeds and private keys
 
-A seed is used to generate multiple private keys without having to write them all down separately. The regular seeds and private keys are 64 characters long, consisting of hexadecimal characters. Regex for checking a valid seed or private key: `/^[A-F0-9]{64}$/` 
-There also are mnemonic seeds (word seeds), which are not commonly uses among Banano apps. 
+A seed is used to generate multiple private keys without having to write them all down separately. The regular hexadecimal seeds and private keys are 64 characters long, consisting of characters from A-F and 0-9. Regex for checking a valid seed or private key: `/^[A-F0-9]{64}$/` 
 
-The BIP44/SLIP44 coin type index is "198". Only the Ledger Nano S uses this key derivation scheme at the moment. Other wallets directly translate the Hex seed to a mnemonic seed, using the standard word list.
+Sometimes there also are optional mnemonic seeds (word seeds) added for convenience, which are not consistenly used among all Banano apps. The BIP44/SLIP44 coin type index is "198" (Only the Ledger Nano S uses this key derivation scheme at the moment). Wallets like Kalium and Nanovault directly translate the Hex seed to a mnemonic seed, using the standard word list.
 
 BANANO does not offer master public keys at the moment. You need to either keep the seed available, or generate a lot of addresses in advance. There also is technique called "camo banano", which is a case study at the moment, that allows the sender to generate covert child keys on behalf of the recipient.
 
@@ -65,9 +63,19 @@ By default, a node will download the complete block lettuce, so you can query th
 `{ "count": "3882630", "unchecked": "0" }`. A complete synchronisation should only take a couple of minutes. 
 
 
-Block generation, hashing and signing works the same as NANO. The purpose of a block (send/receive/...) is mainly determined by the difference of the balance when compared to its predecessor. For a detailed graphic guide on how a block is built, go to [the Nanoo.tools website](https://nanoo.tools/state-blocks-guide)
+Block generation, hashing and signing works the same as NANO. The purpose of a block (send/receive/...) is mainly determined by [the difference of the balance when compared to its predecessor](https://github.com/BananoCoin/banano/wiki/Block-(Sub)types-explained). For a detailed graphic guide on how a block is built, go to [the Nanoo.tools website](https://nanoo.tools/state-blocks-guide)
 
 Keep in mind that blocks do not contain timestamp consensus. As of node V18 however, the node will internally record the block discovery timestamp.
+
+
+## Querying the node - RPC, IPC, CLI, callback
+
+In order to communicate with the node, you can use CURL with json-strings on the RPC port, or you can use a custom IPC wrapper, or [CLI parameters](https://docs.nano.org/commands/command-line-interface/) for a small set of operations. The capabilities do not completely overlap. For a list of all important RPC commands, go to [the NANO RPC guide](https://docs.nano.org/commands/rpc-protocol/). Commands involving NANO units will not work on the Banano network however.
+
+A public node endpoint for testing purposes is available. It is descibed on https://nanoo.tools/bananode-api and also has extended capabilities. 
+
+If your app requires a simple real-time notification on new blocks, you can use plain old HTTP callback. That means, the node will send a stateless HTTP POST call to your webserver every time there's a new confirmed block. It contains not only the bare block but also some metadata. Note: HTTPS is not available natively, you can however use a middleware to further process HTTP callback before it reaches your app. 
+As of V20, you can also use websockets which are a bit more complex to set up but more efficient and allow for more granular subscriptions to specific accounts' actions. For more information on websockets, read https://docs.nano.org/integration-guides/advanced/#websocket-support
 
 
 ## Proof of Work
@@ -75,7 +83,7 @@ Keep in mind that blocks do not contain timestamp consensus. As of node V18 howe
 For each transaction, you will need to calculate a nonce that exceeds the target threshold of after concatenating it with the previous block's hash (or the account's public key if it's the first block) and hashing it afterwards. The minimum threshold for Banano is ff ff fe 00 00 00 00 00 (Nano: ff ff ff c0 00 00 00 00 which is 8 times more work on average). You can outsource work generation to a cluster of servers or the users if you want. For standard applications, outsourcing is not necessary. 
 
 
-## Files and directories
+## Files and directories + configuration
 
 The Bananode node unix binary is called ./bananode
 
@@ -88,11 +96,23 @@ banano's data directory mainly contains
 * wallet.ldb (contains your private keys. It's unencrypted if you didn't set a wallet password)
 It may also include: config.json wallets.ldb-lock data.ldb-lock snapshot.ldb config_rpc.toml config-nano-pow-server.toml config-qtwallet.toml
 
-Starting with V20, you can delete the json config files which will make the node use default values. To override default values, you can then create these files:
+Starting with V20, you can delete the json config files which will make the node use default values. To override default values, you can then create these files and add the parts you want to override:
 * config_node.toml
 * config_rpc.toml
 
+The V20 node can create sample files with all possible config options for you:
+`./bananode --generate_config node > /root/BananoData/config_node.toml 
+./bananode --generate_config rpc > /root/BananoData/config_rpc.toml`
+You can then uncomment and edit the parts you need. For further information about configuration, read the documentation by the Nano foundation: https://docs.nano.org/running-a-node/configuration/
+
+If you want to run a representative node (nodes that are actively negotiating on forks), you have to manually enable this in the config. By default, your node will only be processing the voting results. 
 
 ## Magic Packets
 
 To avoid clashing with NANO nodes, the network sets a Banano header for each network communication packet. Banano uses `BX` for the mainnet (NANO: RC). Betanet currently is not in use (Nano: NB). For private testnet, the magic packet is `BZ` (NANO: RA).
+
+
+## Restrictions
+
+NANO/Banano does not support the issuing of custom tokens ("colored coins"). 
+There's no standard for storing text on the blockchain, however there are some workarounds for this by encoding information into fields that normally serve a different purpose.
