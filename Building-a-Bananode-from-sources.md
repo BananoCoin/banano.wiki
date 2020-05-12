@@ -1,11 +1,11 @@
-# Ubuntu 16.04 and 18.04 Server, Debian 8 & 9 
+# Ubuntu 16.04, 18.04, and 20.04, Debian 8, 9, 10, and 11 
 
 ### Recommended Hardware
 
-* Run the node in a datacenter. Most SSD VPS packages will work. 
-* 1 modern CPU core minimum. 2 or more is better.
-* 10GB Free disk space (Blockchain database is ~3GB in size at the moment)
-* 2 GB system RAM or more
+* Run the node in a datacenter. Most SSD VPS packages will work. (DigitalOcean, Vultr, Hetzner, OVH, etc.)
+* 1 modern CPU core minimum. 2 or more is recommended especially for voting nodes and principal nodes.
+* 10GB Free disk space (Blockchain database is ~5.2GB in size at the moment)
+* 2 GB system RAM or more. 4 GB or more is recommended especially for voting nodes and principal nodes
 
 ### Installing dependencies 
 
@@ -19,7 +19,15 @@ sudo apt-get install -y git cmake make g++ curl wget python-dev
 git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
 ```
 
-### Building static Boost
+### Installing precompiled Boost (Ubuntu 20.04, Debian 10, Debian 11)
+
+If your distribution includes boost 1.67 or newer (e.g. Ubuntu 20.04) you can skip the next section and simply run:
+
+```
+sudo apt install -y libboost-all-dev
+```
+
+### Building static Boost (Ubuntu 16.04, Ubuntu 18.04, Debian 8, Debian 9)
 
 To automate this step, you can use `sudo banano_build/util/build_prep/bootstrap_boost.sh  --m` (the optional m 'minimum' flag reduces compilation time but may break Boost for other use cases than building the bananode) which does essentially this:
 
