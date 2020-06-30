@@ -1,4 +1,4 @@
-Warning: Bananode V19 Docker release is not fully deployed yet. Be patient or compile the binaries from the sources
+Latest Docker Banano Node version: v20
 
 ### Install docker
 
