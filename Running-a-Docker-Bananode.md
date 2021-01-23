@@ -12,7 +12,7 @@ docker run --restart=unless-stopped -d \
   -p 7071:7071 \
   -p [::1]:7072:7072 \
   -p [::1]:7074:7074 \
-  -v :/root \
+  -v ~:/root \
   bananocoin/banano
 ```
 
