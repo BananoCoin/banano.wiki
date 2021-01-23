@@ -7,13 +7,14 @@ The easiest way to run a node is by using our docker images. First [install dock
 ### Running the bananode image.
 Once docker is installed for your platform (check via `docker run hello-world`), to run a bananode, simply run:
 
-`docker run --restart=unless-stopped -d \
+```console
+docker run --restart=unless-stopped -d \
   -p 7071:7071 \
   -p [::1]:7072:7072 \
   -p [::1]:7074:7074 \
   -v :/root \
   bananocoin/banano
-`
+```
 
 7071 -> TCP port
 7072 -> RPC port
