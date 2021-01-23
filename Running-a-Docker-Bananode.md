@@ -32,7 +32,7 @@ Run `docker ps` to list running containers. Use the CONTAINER_ID to shut down th
 
 
 ### Example
-```console
+```
 $ docker run --restart=unless-stopped -d -p 7071:7071 -p [::1]:7072:7072 -p [::1]:7074:7074 -v ~:/root bananocoin/banano
 Unable to find image 'bananocoin/banano:latest' locally
 latest: Pulling from bananocoin/banano
