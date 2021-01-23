@@ -16,9 +16,11 @@ docker run --restart=unless-stopped -d \
   bananocoin/banano
 ```
 
+```
 7071 -> TCP port
 7072 -> RPC port
 7074 -> Websocket port
+```
 
 You can then check your node as would normally, e.g. using `curl`.
 
