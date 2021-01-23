@@ -7,7 +7,8 @@ The easiest way to run a node is by using our docker images. First [install dock
 ### Running the bananode image.
 Once docker is installed for your platform (check via `docker run hello-world`), to run a bananode, simply run:
 
-`sudo docker run -d -p 7072:7072 -v ~:/root bananocoin/banano`
+`sudo docker run -d -p [::1]:7072:7072 -v ~:/root bananocoin/banano` or
+`sudo docker run -d -p 127.0.0.1:7072:7072 -v ~:/root bananocoin/banano` 
 
 You can then check your node as would normally, e.g. using `curl`.
 
