@@ -11,7 +11,7 @@
 
 ```bash
 sudo apt-get update && sudo apt-get upgrade   
-sudo apt-get install -y git cmake make g++ curl wget python-dev
+sudo apt-get install -y git cmake make g++ curl wget python-dev cmake-format
 ```   
 
 ### Cloning the Bananode's git repository
