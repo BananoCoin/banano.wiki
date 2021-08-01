@@ -20,6 +20,8 @@ pip install cmake-format
 git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
 ```
 
+NOTE: this checks out the master/main branch. To check out a different branch you need to switch branches in both banano and banano_build directories.
+
 ### Installing precompiled Boost (Ubuntu 20.04, Debian 10, Debian 11)
 
 If your distribution includes boost 1.67 or newer (e.g. Ubuntu 20.04) you can skip the next section and simply run:
