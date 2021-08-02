@@ -12,6 +12,7 @@
 ```bash
 sudo apt-get update && sudo apt-get upgrade   
 sudo apt-get install -y git cmake make g++ curl wget python-dev
+apt install python3-pip
 pip install cmake-format
 ```   
 
