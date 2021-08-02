@@ -57,6 +57,18 @@ make bananode
 ```
 Optional: You can also add custom cmake flags like ` -DACTIVE_NETWORK=nano_test_network ` if you want to run a private testnet. 
 
+for the experimental nanocurrency-V22.1 branch
+```
+git clone --branch nanocurrency-V22.1 --recursive https://github.com/BananoCoin/banano.git banano_build
+cd banano_build
+export BOOST_ROOT=`pwd`/../boost_build
+bash util/build_prep/bootstrap_boost.sh -m
+cmake -G "Unix Makefiles" .
+make banano_node
+cp banano_node ../banano_node && cd .. && ./banano_node --diagnostics
+```
+
+
 To copy the binaries into the parent folder and see if they are working, you can use 
 `cp bananode ../bananode && cd .. && ./bananode --diagnostics`
 This will also create the `/root/BananoData` folder that will contain all specific data. If you want to use a different folder, you can add a custom `--data_path /root/BananoData` parameter each time you run bananode. 
