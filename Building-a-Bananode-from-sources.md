@@ -67,8 +67,8 @@ cd banano_build
 export BOOST_ROOT=`pwd`/../boost_build
 bash util/build_prep/bootstrap_boost.sh -m
 cmake -G "Unix Makefiles" .
-make banano_node
-cp banano_node ../banano_node && cd .. && ./banano_node --diagnostics
+make bananode
+cp bananode ../bananode && cd .. && ./bananode --diagnostics
 ```
 
 
