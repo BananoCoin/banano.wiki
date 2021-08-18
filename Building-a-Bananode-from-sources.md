@@ -10,10 +10,11 @@
 ### Installing dependencies 
 
 ```bash
-sudo apt-get update && sudo apt-get upgrade   
-sudo apt-get install -y git cmake make g++ curl wget python-dev
-apt install python3-pip
-pip install cmake-format
+sudo apt update;
+sudo apt upgrade -y;
+sudo apt-get install -y git cmake make g++ curl wget python-dev;
+apt install python3-pip;
+pip install cmake-format;
 ```   
 
 ### Installing precompiled Boost (Ubuntu 20.04, Debian 10, Debian 11)
