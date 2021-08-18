@@ -39,9 +39,10 @@ cd ..
 
 ### Cloning the Bananode's git repository
 ```bash
+## check out master branch
 git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
 ```
-NOTE: the aboce checks out the master/main branch. To check out the v22 dev branch see below.
+NOTE: the above checks out the master branch. To check out the V22development branch see below.
 
 ```bash
 ## check out V22development branch
