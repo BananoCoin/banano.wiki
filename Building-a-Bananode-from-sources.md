@@ -44,12 +44,9 @@ git clone --recursive https://github.com/BananoCoin/banano.git banano_build
 NOTE: the aboce checks out the master/main branch. To check out the v22 dev branch see below.
 
 ```bash
+## check out V22development branch
 git clone --branch V22development --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
-
-
-
---branch branch-V22.1
 
 ### Building bananode
 
