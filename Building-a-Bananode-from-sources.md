@@ -46,7 +46,7 @@ NOTE: the above checks out the master branch. To check out the V22development br
 
 ```bash
 ## check out V22development branch
-git clone --branch V22development --recursive https://github.com/BananoCoin/banano.git banano_build
+git clone --branch V22dev2 --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
 
 ### Building bananode
