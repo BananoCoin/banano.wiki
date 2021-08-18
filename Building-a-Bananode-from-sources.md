@@ -43,10 +43,10 @@ cd ..
 ## check out master branch
 git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
 ```
-NOTE: the above checks out the master branch. To check out the V22development branch see below.
+NOTE: the above checks out the master branch. To check out the V22dev2 branch see below.
 
 ```bash
-## check out V22development branch
+## check out V22dev2 branch
 git clone --branch V22dev2 --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
 
