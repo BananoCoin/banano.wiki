@@ -72,7 +72,7 @@ instructions based on nanocurrency's instructions: https://docs.nano.org/integra
 cp bananode ../bananode;
 cd ..;
 mkdir BananoData;
-cp ../banano_build/docker/node/config/config-* BananoData;
+cp ./banano_build/docker/node/config/config-* BananoData;
 bananode --diagnostics;
 screen -dmSL bananode ./bananode --daemon;
 curl -g -d '{"action": "peers"}' 'localhost:7072';
