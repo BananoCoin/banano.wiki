@@ -79,6 +79,9 @@ curl -g -d '{"action": "peers"}' 'localhost:7072';
 curl -g -d '{"action": "block_count"}' 'localhost:7072';
 ```
 
+if you want to enable rocksdb follow these instructions:
+
+https://docs.nano.org/running-a-node/ledger-management/#enable-rocksdb
 
 RPC commands are explained in [NANO's wiki](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol). Only use the 'raw' unit when sending commands to the Bananode. 
 
