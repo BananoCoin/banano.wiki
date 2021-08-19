@@ -65,13 +65,22 @@ Optional: You can also add custom cmake flags like ` -DACTIVE_NETWORK=nano_test_
 
 instructions based on nanocurrency's instructions: https://docs.nano.org/integration-guides/build-options/#node_1
 
-To copy the binaries into the parent folder and see if they are working, you can use 
-`cp bananode ../bananode && cd .. && ./bananode --diagnostics`
-This will also create the `/root/BananoData` folder that will contain all specific data. If you want to use a different folder, you can add a custom `--data_path /root/BananoData` parameter each time you run bananode. 
+### Configuring bananode
 
-To start the node daemon in the background, use `nohup ./bananode --daemon &`, but beforehand you might want to edit the config.json in `BananoData/config.json` to `"rpc_enable": "true",` in order to accept RPC calls. You can also change the default RPC port, and enable critical commands with `"enable_control": "true",` if you want to use the node's wallets. If you do this, make sure that you specify the host that is allowed to access the RPC interface in the `"address"` field. Use IPv6 notation for this (e.g. `::1` for localhost, or `::ffff:115.35.63.22` for a remote host), to avoid problems.
+```
+## copy the config files from docker into the BananoData directory
+cp bananode ../bananode;
+cd ..;
+mkdir BananoData;
+cp ../banano_build/docker/node/config/config-* BananoData;
+bananode --diagnostics;
+screen -dmSL bananode ./bananode --daemon;
+curl -g -d '{"action": "peers"}' 'localhost:7072';
+curl -g -d '{"action": "block_count"}' 'localhost:7072';
+```
 
-RPC commands are explained in [NANO's wiki](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol). Only use the 'raw' unit when sending commands to the Bananode. Detailed implementation guides will be released shortly.
+
+RPC commands are explained in [NANO's wiki](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol). Only use the 'raw' unit when sending commands to the Bananode. 
 
 If a build fails, delete these temporary files before you try again
 ```
