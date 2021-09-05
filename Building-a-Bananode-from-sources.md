@@ -106,9 +106,9 @@ enable = false
 
 #### set bandwidth limit:
 
-Default bandwidth limit is 10 MB/s, which is 10485760.
+Default bandwidth limit is 10 MB/s, which is 10.
 
-To set it to 1 MB/s, use 1048576
+To set it to 1 MB/s, use 1
 
 ```
 [node]
