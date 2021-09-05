@@ -87,6 +87,7 @@ https://docs.nano.org/running-a-node/ledger-management/#enable-rocksdb
 ### Configuring bandwidth limit (optional)
 
 The default bandwidth limit is 10 MB/s. 
+
 https://github.com/nanocurrency/nano-node/blob/bb95786d8713ac2bd39cafe7f14dfa199e457f1e/nano/node/nodeconfig.hpp#L94
 
 if this is too high, try a few things:
