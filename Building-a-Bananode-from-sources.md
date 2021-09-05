@@ -79,9 +79,35 @@ curl -g -d '{"action": "peers"}' 'localhost:7072';
 curl -g -d '{"action": "block_count"}' 'localhost:7072';
 ```
 
+### Configuring rocksdb (optional)
 if you want to enable rocksdb follow these instructions:
 
 https://docs.nano.org/running-a-node/ledger-management/#enable-rocksdb
+
+### Configuring bandwidth limit (optional)
+
+The default bandwidth limit is 10 MB/s. 
+https://github.com/nanocurrency/nano-node/blob/bb95786d8713ac2bd39cafe7f14dfa199e457f1e/nano/node/nodeconfig.hpp#L94
+
+if this is too high, try a few things:
+
+1. disable web sockets
+```
+[node.websocket]
+enable = false
+```
+
+2. disable rpc
+```
+[rpc]
+enable = false
+```
+
+3. set bandwidth limit:
+```
+[node]
+bandwidth_limit = 1048576
+```
 
 RPC commands are explained in [NANO's wiki](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol). Only use the 'raw' unit when sending commands to the Bananode. 
 
