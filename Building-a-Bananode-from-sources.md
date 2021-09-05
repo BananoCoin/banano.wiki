@@ -92,19 +92,19 @@ https://github.com/nanocurrency/nano-node/blob/bb95786d8713ac2bd39cafe7f14dfa199
 
 if this is too high, try a few things:
 
-1. disable web sockets
+### disable web sockets
 ```
 [node.websocket]
 enable = false
 ```
 
-2. disable rpc
+### disable rpc
 ```
 [rpc]
 enable = false
 ```
 
-3. set bandwidth limit:
+### set bandwidth limit:
 ```
 [node]
 bandwidth_limit = 1048576
