@@ -108,11 +108,11 @@ enable = false
 
 Default bandwidth limit is 10 MB/s, which is 10.
 
-To set it to 1 MB/s, use 1
+To set it to 2 MB/s, use 2
 
 ```
 [node]
-bandwidth_limit = 1048576
+bandwidth_limit = 2
 ```
 
 RPC commands are explained in [NANO's wiki](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol). Only use the 'raw' unit when sending commands to the Bananode. 
