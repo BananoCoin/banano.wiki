@@ -92,6 +92,8 @@ https://github.com/nanocurrency/nano-node/blob/bb95786d8713ac2bd39cafe7f14dfa199
 
 if this is too high, try a few things:
 
+    vi BananoData/config-node.toml 
+
 #### disable web sockets
 ```
 [node.websocket]
