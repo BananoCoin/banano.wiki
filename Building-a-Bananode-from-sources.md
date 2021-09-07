@@ -79,6 +79,37 @@ curl -g -d '{"action": "peers"}' 'localhost:7072';
 curl -g -d '{"action": "block_count"}' 'localhost:7072';
 ```
 
+### config-node.toml
+
+`vi BananoData/config-node.toml`
+
+```
+[node]
+# throttle bandwidth
+bandwidth_limit = 1
+bootstrap_connections_max = 1
+bandwidth_limit_burst_ratio = 1.0
+
+[node.rocksdb]
+# enable rocksdb
+enable = true
+
+[node.websocket]
+# WebSocket server bind address.
+# type:string,ip
+address = "::ffff:0.0.0.0"
+
+# Enable or disable WebSocket server.
+# type:bool
+enable = false
+
+[rpc]
+# Enable or disable RPC.
+# type:bool
+enable = false
+
+```
+
 ### Configuring rocksdb (optional)
 if you want to enable rocksdb follow these instructions:
 
