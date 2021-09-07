@@ -90,9 +90,6 @@ cd ..;
 mkdir BananoData;
 cp ./banano_build/docker/node/config/config-* BananoData;
 ./bananode --diagnostics;
-screen -dmSL bananode ./bananode --daemon;
-curl -g -d '{"action": "peers"}' 'localhost:7072';
-curl -g -d '{"action": "block_count"}' 'localhost:7072';
 ```
 
 ### config-node.toml
@@ -124,6 +121,14 @@ enable = false
 # type:bool
 enable = false
 
+```
+
+### running the bananode
+
+```
+screen -dmSL bananode ./bananode --daemon;
+curl -g -d '{"action": "peers"}' 'localhost:7072';
+curl -g -d '{"action": "block_count"}' 'localhost:7072';
 ```
 
 ### Configuring rocksdb (optional)
