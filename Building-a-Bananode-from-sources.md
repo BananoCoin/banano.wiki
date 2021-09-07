@@ -118,8 +118,9 @@ enable = false
 
 [rpc]
 # Enable or disable RPC.
+# enable to allow debugging of bootstrapping. disable if not needed after bootstrapping.
 # type:bool
-enable = false
+enable = true
 
 ```
 
@@ -127,8 +128,8 @@ enable = false
 
 ```
 screen -dmSL bananode ./bananode --daemon;
-# curl -g -d '{"action": "peers"}' 'localhost:7072';
-# curl -g -d '{"action": "block_count"}' 'localhost:7072';
+curl -g -d '{"action": "peers"}' 'localhost:7072';
+curl -g -d '{"action": "block_count"}' 'localhost:7072';
 ./bananode --debug_block_count;
 curl -g -d '{"action": "block_count"}' 'https://kaliumapi.appditto.com/api';
 ```
