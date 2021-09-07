@@ -17,6 +17,22 @@ apt install python3-pip;
 pip install cmake-format;
 ```   
 
+### adding swap (optional)
+
+https://linuxize.com/post/how-to-add-swap-space-on-ubuntu-20-04/
+
+```
+sudo fallocate -l 10G /swapfile;
+sudo chmod 600 /swapfile;
+sudo mkswap /swapfile;
+sudo swapon /swapfile;
+sudo nano /etc/fstab;
+
+# add the below line to /etc/fstab
+/swapfile swap swap defaults 0 0
+```
+
+
 ### Installing precompiled Boost (Ubuntu 20.04, Debian 10, Debian 11)
 
 If your distribution includes boost 1.67 or newer (e.g. Ubuntu 20.04) you can skip the next section and simply run:
