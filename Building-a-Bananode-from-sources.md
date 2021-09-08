@@ -22,7 +22,7 @@ pip install cmake-format;
 https://linuxize.com/post/how-to-add-swap-space-on-ubuntu-20-04/
 
 ```
-sudo fallocate -l 10G /swapfile;
+sudo fallocate -l 2G /swapfile;
 sudo chmod 600 /swapfile;
 sudo mkswap /swapfile;
 sudo swapon /swapfile;
@@ -98,26 +98,31 @@ cp ./banano_build/docker/node/config/config-* BananoData;
 
 ```
 [node]
-# throttle bandwidth
+# throttle bandwidth (recommended unless on a large vps)
 bandwidth_limit = 1
+
+# only allow one person to bootstrap from you at a time (recommended unless on a large vps or a principle rep)
 bootstrap_connections_max = 1
+
+# don't allow burst mode (recommended unless on a large vps or a principle rep)
 bandwidth_limit_burst_ratio = 1.0
 
 [node.rocksdb]
-# enable rocksdb
-enable = true
+# do not enable rocksdb for bootstrapping, see issue 
+# https://github.com/nanocurrency/nano-node/issues/3294
+enable = false
 
 [node.websocket]
 # WebSocket server bind address.
 # type:string,ip
 address = "::ffff:0.0.0.0"
 
-# Enable or disable WebSocket server.
+# Enable or disable WebSocket server. disable unless you need it.
 # type:bool
 enable = false
 
 [rpc]
-# Enable or disable RPC.
+# Enable or disable RPC. 
 # enable to allow debugging of bootstrapping. disable if not needed after bootstrapping.
 # type:bool
 enable = true
@@ -148,8 +153,10 @@ cat BananoData/log/* | grep -e 'accounts in pull queue' | tail -n 2
 
 ### Configuring rocksdb (optional)
 if you want to enable rocksdb follow these instructions:
-
 https://docs.nano.org/running-a-node/ledger-management/#enable-rocksdb
+
+your bootstrapping may take a long time (weeks) due to this issue:
+https://github.com/nanocurrency/nano-node/issues/3294
 
 ### Configuring bandwidth limit (optional)
 
