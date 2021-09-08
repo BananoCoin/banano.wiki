@@ -127,11 +127,23 @@ enable = true
 ### running the bananode
 
 ```
+# start the node in the background
 screen -dmSL bananode ./bananode --daemon;
+
+# check that it has peers (firewall may prevent peers)
 curl -g -d '{"action": "peers"}' 'localhost:7072';
+
+# check local block count (RPC)
 curl -g -d '{"action": "block_count"}' 'localhost:7072';
+
+# check local block count (CLI)
 ./bananode --debug_block_count;
+
+# check kalium block count (RPC)
 curl -g -d '{"action": "block_count"}' 'https://kaliumapi.appditto.com/api';
+
+# check how many accounts are still being processed.
+cat BananoData/log/* | grep -e 'accounts in pull queue' | tail -n 2
 ```
 
 ### Configuring rocksdb (optional)
