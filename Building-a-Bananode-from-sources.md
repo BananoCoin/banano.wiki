@@ -7,6 +7,15 @@
 * 10GB Free disk space (Blockchain database is ~5.2GB in size at the moment)
 * 2 GB system RAM or more. 4 GB or more is recommended especially for voting nodes and principal nodes
 
+### note on V22 bootstrapping
+
+V22 currently does not bootstrap correctly due to a nano issue:
+https://github.com/nanocurrency/nano-node/issues/3294
+
+It is recommended that you synch using v20 and then upgrade the db using the CLI.
+Alternatively, you can bootstrap off the rocksdb or leveldb files here:
+http://ledgerfiles.banano.cc/
+
 ### Installing dependencies 
 
 ```bash
@@ -108,9 +117,7 @@ bootstrap_connections_max = 1
 bandwidth_limit_burst_ratio = 1.0
 
 [node.rocksdb]
-# do not enable rocksdb for bootstrapping, see issue 
-# https://github.com/nanocurrency/nano-node/issues/3294
-enable = false
+enable = true
 
 [node.websocket]
 # WebSocket server bind address.
