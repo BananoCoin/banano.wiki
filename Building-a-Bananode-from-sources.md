@@ -7,7 +7,7 @@
 * 10GB Free disk space (Blockchain database is ~5.2GB in size at the moment)
 * 2 GB system RAM or more. 4 GB or more is recommended especially for voting nodes and principal nodes
 
-### note on V22 bootstrapping
+### WARNING on V22 bootstrapping
 
 V22 currently does not bootstrap correctly due to a nano issue:
 https://github.com/nanocurrency/nano-node/issues/3294
