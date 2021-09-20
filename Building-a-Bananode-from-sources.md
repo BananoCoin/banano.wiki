@@ -9,10 +9,10 @@
 
 ### WARNING on V22 bootstrapping
 
-V22 currently does not bootstrap correctly due to a nano issue:
+(Sep 20th 2021) V22 may not do bootstrapping correctly due to a nano issue:
 https://github.com/nanocurrency/nano-node/issues/3294
 
-It is recommended that you synch using v20 and then upgrade the db using the CLI.
+Until this issue is closed, it is recommended that you synch using v20 and then upgrade the db using the CLI.
 Alternatively, you can bootstrap off the rocksdb or leveldb files here:
 http://ledgerfiles.banano.cc/
 
