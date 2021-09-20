@@ -162,9 +162,6 @@ cat BananoData/log/* | grep -e 'accounts in pull queue' | tail -n 2
 if you want to enable rocksdb follow these instructions:
 https://docs.nano.org/running-a-node/ledger-management/#enable-rocksdb
 
-your bootstrapping may take a long time (weeks) due to this issue:
-https://github.com/nanocurrency/nano-node/issues/3294
-
 ### Configuring bandwidth limit (optional)
 
 The default bandwidth limit is 10 MB/s. 
