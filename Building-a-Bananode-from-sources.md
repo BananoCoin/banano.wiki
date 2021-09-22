@@ -55,9 +55,9 @@ sudo apt install -y libboost-all-dev
 To automate this step, you can use `sudo banano_build/util/build_prep/bootstrap_boost.sh  --m` (the optional m 'minimum' flag reduces compilation time but may break Boost for other use cases than building the bananode) which does essentially this:
 
 ```bash
-wget https://netix.dl.sourceforge.net/project/boost/boost/1.69.0/boost_1_69_0.tar.gz   
-tar xzvf boost_1_69_0.tar.gz   
-cd boost_1_69_0   
+wget https://netix.dl.sourceforge.net/project/boost/boost/1.70.0/boost_1_70_0.tar.gz   
+tar xzvf boost_1_70_0.tar.gz   
+cd boost_1_70_0   
 ./bootstrap.sh --with-libraries=filesystem,iostreams,log,program_options,thread   
 ./b2 --prefix=/usr/local/boost link=static install   
 cd ..
