@@ -58,7 +58,7 @@ To automate this step, you can use `sudo banano_build/util/build_prep/bootstrap_
 wget https://netix.dl.sourceforge.net/project/boost/boost/1.70.0/boost_1_70_0.tar.gz   
 tar xzvf boost_1_70_0.tar.gz   
 cd boost_1_70_0   
-./bootstrap.sh --with-libraries=filesystem,iostreams,log,program_options,thread   
+./bootstrap.sh --with-libraries=system,thread,log,filesystem,program_options,coroutine,context  
 ./b2 --prefix=/usr/local/boost link=static install   
 cd ..
 ```
