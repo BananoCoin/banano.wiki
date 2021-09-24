@@ -108,13 +108,13 @@ cp ./banano_build/docker/node/config/config-* BananoData;
 ```
 [node]
 # throttle bandwidth (recommended unless on a large vps)
-bandwidth_limit = 1
+# bandwidth_limit = 1
 
 # only allow one person to bootstrap from you at a time (recommended unless on a large vps or a principle rep)
-bootstrap_connections_max = 1
+# bootstrap_connections_max = 1
 
 # don't allow burst mode (recommended unless on a large vps or a principle rep)
-bandwidth_limit_burst_ratio = 1.0
+# bandwidth_limit_burst_ratio = 1.0
 
 [node.rocksdb]
 enable = true
