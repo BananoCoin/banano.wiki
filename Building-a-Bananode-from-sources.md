@@ -7,13 +7,9 @@
 * 10GB Free disk space (Blockchain database is ~5.2GB in size at the moment)
 * 2 GB system RAM or more. 4 GB or more is recommended especially for voting nodes and principal nodes
 
-### WARNING on V22 bootstrapping
+### bootstrapping
 
-(Sep 20th 2021) V22 may not do bootstrapping correctly due to a nano issue:
-https://github.com/nanocurrency/nano-node/issues/3294
-
-Until this issue is closed, it is recommended that you synch using v20 and then upgrade the db using the CLI.
-Alternatively, you can bootstrap off the rocksdb or leveldb files here:
+you can bootstrap off the rocksdb or leveldb files here:
 http://ledgerfiles.banano.cc/
 
 ### Installing dependencies 
@@ -67,12 +63,6 @@ cd ..
 ```bash
 ## check out master branch
 git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
-```
-NOTE: the above checks out the master branch. To check out the V22dev2 branch see below.
-
-```bash
-## check out V22dev2 branch
-git clone --branch V22dev2 --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
 
 ### Building bananode
