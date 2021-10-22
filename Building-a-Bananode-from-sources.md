@@ -55,8 +55,8 @@ wget https://boostorg.jfrog.io/artifactory/main/release/1.77.0/source/boost_1_77
 tar -xf boost_1_77_0.tar.gz;
 cd boost_1_77_0;
 ./bootstrap.sh --with-libraries=system,thread,log,filesystem,program_options,coroutine,context;
-./b2 --prefix=/usr/local/boost link=static install   
-cd ..
+./b2 --prefix=/usr/local/boost link=static install;
+cd ..;
 ```
 
 ### Building static Boost (Ubuntu 16.04, Ubuntu 18.04, Debian 8, Debian 9)
