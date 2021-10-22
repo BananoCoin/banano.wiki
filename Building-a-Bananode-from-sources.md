@@ -40,10 +40,23 @@ sudo nano /etc/fstab;
 
 ### Installing precompiled Boost (Ubuntu 20.04, Debian 10, Debian 11)
 
-If your distribution includes boost 1.67 or newer (e.g. Ubuntu 20.04) you can skip the section "Building static Boost" and simply run:
+If your distribution includes boost 1.67 or newer (e.g. Ubuntu 20.04) but not "1.74.0.3ubuntu6" (Ubuntu 21.10) you can skip the section "Building static Boost" and simply run:
 
 ```
 sudo apt install -y libboost-all-dev
+```
+
+this may also work, for Ubuntu 21.10
+
+```
+mkdir boost_build;
+cd boost_build;
+wget https://boostorg.jfrog.io/artifactory/main/release/1.77.0/source/boost_1_77_0.tar.gz;
+tar -xf boost_1_77_0.tar.gz;
+cd boost_1_77_0;
+./bootstrap.sh --with-libraries=system,thread,log,filesystem,program_options,coroutine,context;
+./b2 --prefix=/usr/local/boost link=static install   
+cd ..
 ```
 
 ### Building static Boost (Ubuntu 16.04, Ubuntu 18.04, Debian 8, Debian 9)
