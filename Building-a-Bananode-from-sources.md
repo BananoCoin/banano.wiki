@@ -1,5 +1,8 @@
 # Ubuntu 16.04, 18.04, and 20.04, Debian 8, 9, 10, and 11 
 
+NOTE: UBUNTU 20.10 currently does not have a version of boost that works with bananode.
+Please use UBUNTU 20.04 until UBUNTU 20.10 is patched.
+
 ### Recommended Hardware
 
 * Run the node in a datacenter. Most SSD VPS packages will work. (DigitalOcean, Vultr, Hetzner, OVH, etc.)
@@ -27,7 +30,7 @@ pip install cmake-format;
 https://linuxize.com/post/how-to-add-swap-space-on-ubuntu-20-04/
 
 ```
-sudo fallocate -l 2G /swapfile;
+sudo fallocate -l 4G /swapfile;
 sudo chmod 600 /swapfile;
 sudo mkswap /swapfile;
 sudo swapon /swapfile;
@@ -44,19 +47,6 @@ If your distribution includes boost 1.67 or newer (e.g. Ubuntu 20.04) but not "1
 
 ```
 sudo apt install -y libboost-all-dev
-```
-
-this may also work, for Ubuntu 21.10
-
-```
-mkdir boost_build;
-cd boost_build;
-wget https://boostorg.jfrog.io/artifactory/main/release/1.77.0/source/boost_1_77_0.tar.gz;
-tar -xf boost_1_77_0.tar.gz;
-cd boost_1_77_0;
-./bootstrap.sh --with-libraries=system,thread,log,filesystem,program_options,coroutine,context;
-./b2 --prefix=/usr/local/boost link=static install;
-cd ..;
 ```
 
 ### Building static Boost (Ubuntu 16.04, Ubuntu 18.04, Debian 8, Debian 9)
