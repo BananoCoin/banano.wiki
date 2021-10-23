@@ -265,3 +265,18 @@ data will be stored in ~/Library/Banano
 # Set up a node monitor
 
 https://github.com/NanoTools/nanoNodeMonitor
+
+```
+apt-get install ca-certificates apt-transport-https software-properties-common gnupg2 -y;
+add-apt-repository ppa:ondrej/php;
+apt-get install php8.0 -y;
+apt-get install php8.0-common php8.0-curl php8.0-gd php8.0-mysql php8.0-xml php8.0-imagick php8.0-cli php8.0-mbstring php8.0-opcache php8.0-soap php8.0-zip php8.0-dev php8.0-imap -y;
+apt-get install libapache2-mod-php8.0 -y;
+apt autoremove -y;
+systemctl restart apache2;
+cd /var/www/html;
+rm index.html;
+git clone https://github.com/NanoTools/nanoNodeMonitor .;
+cd modules/;
+
+```
