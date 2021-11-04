@@ -283,5 +283,6 @@ cd /var/www/html;
 rm index.html;
 git clone https://github.com/NanoTools/nanoNodeMonitor .;
 cd modules/;
-
+cp config.sample.php config.php;
+nano config.php;
 ```
