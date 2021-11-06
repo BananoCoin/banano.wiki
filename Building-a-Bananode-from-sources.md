@@ -91,6 +91,16 @@ make bananode
 ```
 Optional: You can also add custom cmake flags like ` -DACTIVE_NETWORK=nano_test_network ` if you want to run a private testnet. 
 
+```bash
+# in debug mode
+cd banano_build   
+
+git submodule update --init --force --recursive
+
+cmake -DBOOST_ROOT=/usr/local/boost/ -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug
+make bananode   
+```
+
 instructions based on nanocurrency's instructions: https://docs.nano.org/integration-guides/build-options/#node_1
 
 ### Configuring bananode
