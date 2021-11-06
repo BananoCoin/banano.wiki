@@ -98,8 +98,7 @@ cd banano_build
 git submodule update --init --force --recursive
 
 cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_BUILD_TYPE=Debug -DNANO_TEST=ON -G "Unix Makefiles"
-make bananode   
-# builds core_test, rpc_test, load_test and slow_test
+make bananode core_test rpc_test load_test slow_test
 ```
 
 instructions based on nanocurrency's instructions: https://docs.nano.org/integration-guides/build-options/#node_1
