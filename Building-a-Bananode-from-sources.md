@@ -101,6 +101,14 @@ cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_BUILD_TYPE=Debug -DNANO_TEST=ON -G 
 make bananode core_test rpc_test load_test slow_test
 ```
 
+```
+##run in debug mode
+apt install gdb
+gdb
+(gdb) file ./bananode
+(gdb) run --daemon
+```
+
 instructions based on nanocurrency's instructions: https://docs.nano.org/integration-guides/build-options/#node_1
 
 ### Configuring bananode
