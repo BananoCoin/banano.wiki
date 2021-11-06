@@ -21,8 +21,8 @@ http://ledgerfiles.banano.cc/
 sudo apt update;
 sudo apt upgrade -y;
 sudo apt-get install -y git cmake make g++ curl wget python-dev;
-apt install python3-pip;
-pip install cmake-format;
+sudo apt install python3-pip;
+sudo pip install cmake-format;
 ```   
 
 ### adding swap (optional)
