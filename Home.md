@@ -1,7 +1,7 @@
 
 ## Installation
 
-<a href="https://linkify.me/lZARbWR"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/lZARbWR">Banano Wallet for Windows</a>
+<a href="https://linkify.me/xOf45bQ"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/xOf45bQ">Banano Wallet for Windows</a>
 
 <a href="https://linkify.me/wTOJVW7"><img src="https://www.rvmis.com/vendor/sd.jpg" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/wTOJVW7">Banano Wallet for Android</a>
 
