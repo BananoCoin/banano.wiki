@@ -102,6 +102,11 @@ make bananode core_test rpc_test load_test slow_test
 ```
 
 ```
+# cycle core tests
+reset;git pull;make bananode core_test;./core_test
+```
+
+```
 ##run in debug mode
 apt install gdb
 gdb
