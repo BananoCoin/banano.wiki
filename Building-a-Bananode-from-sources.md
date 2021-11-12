@@ -309,3 +309,7 @@ cd modules/;
 cp config.sample.php config.php;
 nano config.php;
 ```
+
+# set up monit to monitor and restart the node if it crashes
+
+https://github.com/BananoCoin/banano/wiki/set-up-monit-for-monitoring
