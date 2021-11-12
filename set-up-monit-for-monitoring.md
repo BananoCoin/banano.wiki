@@ -3,9 +3,10 @@
 apt install monit;
 nano /etc/monit/monitrc;
 
-# run nano as a service
+### run nano as a service
 
-### https://github.com/nanocurrency/nano-node/wiki/Running-nano_node-as-a-service
+https://github.com/nanocurrency/nano-node/wiki/Running-nano_node-as-a-service
+
 	sudo touch /etc/systemd/system/bananode.service;  
 	sudo chmod 664 /etc/systemd/system/bananode.service;   
 	sudo nano /etc/systemd/system/bananode.service;
