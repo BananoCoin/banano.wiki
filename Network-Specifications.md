@@ -116,11 +116,11 @@ To avoid clashing with NANO nodes, the network sets a Banano header for each net
 For debugging with gdb:
 `cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_BUILD_TYPE=Debug -G "Unix Makefiles"`
 
-```apt install gdb
-gdb
-(gdb) file ./bananode
-(gdb) run --daemon
-(gdb) bt```
+`apt install gdb`
+`gdb`
+`(gdb) file ./bananode`
+`(gdb) run --daemon`
+`(gdb) bt`
 
 for debuggung with libbacktrace:
 `cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_BUILD_TYPE=Debug -DNANO_STACKTRACE_BACKTRACE=ON -G "Unix Makefiles"`
