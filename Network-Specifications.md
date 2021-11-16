@@ -101,7 +101,8 @@ Starting with V20, you can delete the json config files which will make the node
 * config_rpc.toml
 
 The V20 node can create sample files with all possible config options for you:
-```./bananode --generate_config node > /root/BananoData/config_node.toml
+```
+./bananode --generate_config node > /root/BananoData/config_node.toml
 ./bananode --generate_config rpc > /root/BananoData/config_rpc.toml
 ```
 You can then uncomment and edit the parts you need. For further information about configuration, read the documentation by the Nano foundation: https://docs.nano.org/running-a-node/configuration/
@@ -117,7 +118,8 @@ To avoid clashing with NANO nodes, the network sets a Banano header for each net
 For debugging with gdb:
 `cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_BUILD_TYPE=Debug -G "Unix Makefiles"`
 
-```apt install gdb
+```
+apt install gdb
 gdb
 (gdb) file ./bananode
 (gdb) run --daemon
