@@ -10,7 +10,7 @@ Internally, the node uses 'RAW' as the smallest unit, which the node will use fo
 
 1 Banano is 100 Banoshi
 
-For comparison, 1 NANO is 10^30 RAW and 1 nano is 10^24 RAW. The Nano foundation currently [is about to revise](https://forum.nano.org/t/discussion-regarding-unit-names/108) these ambiguities. 
+For comparison, 1 nano/XNO is 10^30 RAW. 
 
 Blocks with 1 RAW transaction size will be completely valid and will be processed by all nodes, but by default, wallets will not process _incoming_ transactions smaller than 1 Banano automatically, and some wallets are not intended to _send_ small fractions of Banano. The many digits could be used for data encoding for example. 
 
@@ -27,12 +27,12 @@ IPC: 7073 (Disabled by default)
 
 Websocket: 7074 (Introduced in V20. Disabled by default)
 
-Default NANO ports for comparison: TCP 7075, RPC 7076, IPC 7077, WS 7078
+Default NANO ports for comparison: peering 7075, RPC 7076, IPC 7077, WS 7078
 
 
 ## Hardware requirements for nodes
 
-SSD storage is highly recommended. 1GB of RAM will work, but 2GB+ are recommended. 2 or more cpu cores are recommended. Currently, the nodes will download the whole ledger history, which consumes roughly 10GB of disk space.
+SSD storage is highly recommended. 1GB of RAM will work, but 2GB or more, plus a swapfile are recommended. 2 or more cpu cores are recommended - when it comes to generating proof of work for send blocks, a GPU works best, or you can use an external work provider or client side work generation. Currently, the nodes will download the whole ledger history, which consumes roughly 10GB of disk space. For upgrades, you need double that. If you run a representative node, more resources will help with stability in turbulent times. 
 
 
 ## Addresses
@@ -45,6 +45,7 @@ You do not necessarily need a node to generate addresses, if you have a cryptogr
 
 Regex for checking the characters of an address: `/^ban_[13][13456789abcdefghijkmnopqrstuwxyz]{59}$/` (does not check the checksum)
 
+The genesis account is ban_1bananobh5rat99qfgt1ptpieie5swmoth87thi74qgbfrij7dcgjiij94xr - from there on, the distribution funds were equipped with banano. 
 
 ## Seeds and private keys
 
@@ -60,8 +61,7 @@ N of M multisig sending restrictions are not prossible at the moment. N of N mul
 ## Blocks
 
 By default, a node will download the complete block lettuce, so you can query the node for other peoples' accounts. To see the current local block count, use `curl -g -d '{ "action": "block_count" }' '[::1]:7072'` which will output e.g.
-`{ "count": "3882630", "unchecked": "0" }`. A complete synchronisation should only take a couple of minutes. 
-
+`{   "count": "29965818", "unchecked": "73", "cemented": "29965818" }`. A complete synchronisation might take a couple of days until all blocks are cemented. If you're in a hurry, you can [download prebuilt rocksdb database](https://ledgerfiles.banano.cc). 
 
 Block generation, hashing and signing works the same as NANO. The purpose of a block (send/receive/...) is mainly determined by [the difference of the balance when compared to its predecessor](https://github.com/BananoCoin/banano/wiki/Block-(Sub)types-explained). For a detailed graphic guide on how a block is built, go to [the Nanoo.tools website](https://nanoo.tools/state-blocks-guide)
 
@@ -80,21 +80,21 @@ As of V20, you can also use websockets which are a bit more complex to set up bu
 
 ## Proof of Work
 
-For each transaction, you will need to calculate a nonce that exceeds the target threshold of after concatenating it with the previous block's hash (or the account's public key if it's the first block) and hashing it afterwards. The minimum threshold for Banano is ff ff fe 00 00 00 00 00 (Nano: ff ff ff c0 00 00 00 00 which is 8 times more work on average). You can outsource work generation to a cluster of servers or the users if you want. For standard applications, outsourcing is not necessary. 
+For each transaction, you will need to calculate a nonce that exceeds the target threshold of after concatenating it with the previous block's hash (or the account's public key if it's the first block) and hashing it afterwards. The minimum threshold for Banano currently is ff ff fe 00 00 00 00 00 for all block types (Nano initially had ff ff ff c0 00 00 00 00 which is 8 times more work on average, the nano number got increased in 2020 to: Send or change	0xfffffff800000000, Receive 0xfffffe0000000000). You can outsource work generation to a cluster of servers or the users if you want. For standard applications with low block volume, outsourcing is not necessary at the moment. Future versions of banano will use these values: Send or change 0xfffffff000000000, receive 0x0000000000000000. Node are prepared for that as of v23. 
 
 
 ## Files and directories + configuration
 
 The Bananode node unix binary is called ./bananode
 
-As of V.18, the default directory for node configuration, logs, blockchain and wallet data is `~/BananoData` . You can override this with a special parameter `nohup ./bananode --daemon --data_path /root/mybananodatadir &`
+As of V.18, the default directory for node configuration, logs, blockchain and wallet data is `~/BananoData` . You can override this with a special parameter `nohup ./bananode --daemon --data_path /root/mybananodatadir &`. This is also helpful when you mount an external disk for an upgrade procedure that requires more resources. 
 
 banano's data directory mainly contains 
 * log folder (logging detail can be adjusted in config.json)
 * backup folder (contains a copy of the private keys, auto-refreshed every 5 minutes, can be disabled completely. It's unencrypted if you didn't set a wallet password)
 * data.ldb (contains all the block data, about 8GB after full sync)
 * wallet.ldb (contains your private keys. It's unencrypted if you didn't set a wallet password)
-It may also include: config.json wallets.ldb-lock data.ldb-lock snapshot.ldb config_rpc.toml config-nano-pow-server.toml config-qtwallet.toml
+It may also include: config.json wallets.ldb-lock data.ldb-lock snapshot.ldb config_rpc.toml config-nano-pow-server.toml config-qtwallet.toml /rocksdb
 
 Starting with V20, you can delete the json config files which will make the node use default values. To override default values, you can then create these files and add the parts you want to override:
 * config_node.toml
@@ -111,8 +111,22 @@ If you want to run a representative node (nodes that are actively negotiating on
 
 To avoid clashing with NANO nodes, the network sets a Banano header for each network communication packet. Banano uses `BX` for the mainnet (NANO: RC). Betanet currently is not in use (Nano: NB). For private testnet, the magic packet is `BZ` (NANO: RA).
 
+## Debugging stacktrace
+
+For debugging with gdb:
+`cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_BUILD_TYPE=Debug -G "Unix Makefiles"`
+```apt install gdb
+gdb
+(gdb) file ./bananode
+(gdb) run --daemon
+(gdb) bt```
+
+for debuggung with libbacktrace:
+`cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_BUILD_TYPE=Debug -DNANO_STACKTRACE_BACKTRACE=ON -G "Unix Makefiles"`
+To get the bananode_backtrace.dump file, run `./bananode --debug_output_last_backtrace_dump`
+
 
 ## Restrictions
 
-NANO/Banano does not support the issuing of custom tokens ("colored coins"). 
+NANO/Banano currently does not support the issuing of custom tokens ("colored coins"). 
 There's no standard for storing text on the blockchain, however there are some workarounds for this by encoding information into fields that normally serve a different purpose.
