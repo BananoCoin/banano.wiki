@@ -15,7 +15,7 @@ For comparison, 1 nano/XNO is 10^30 RAW.
 Blocks with 1 RAW transaction size will be completely valid and will be processed by all nodes, but by default, wallets will not process _incoming_ transactions smaller than 1 Banano automatically, and some wallets are not intended to _send_ small fractions of Banano. The many digits could be used for data encoding for example. 
 
 The maximum initial supply is 2^128 RAW (340282366920938463463374607431768211455 RAW = 3 402 823 669 Banano) of which some are being burnt. So far, more than 1.4 billion Banano were burnt. The burn account is ban_1burnbabyburndiscoinferno111111111111111111111111111aj49sw3w
-Market cap tracking sites typically use the API to determine current supply: `https://api.creeper.banano.cc/supply`. On november 11th, 2021 it returned: `{"circulating":1333964378.9289043,"uncirculating":585007255.1363083,"burned":1483852035.1347873,"total":1918971634.0652125}`
+Market cap tracking sites typically use the API to determine current supply: `https://api.creeper.banano.cc/supply`. On November 16th, 2021 it returned: `{"circulating":1333964378.9289043,"uncirculating":585007255.1363083,"burned":1483852035.1347873,"total":1918971634.0652125}`
 
 ## Default ports
 
@@ -80,7 +80,7 @@ As of V20, you can also use websockets which are a bit more complex to set up bu
 
 ## Proof of Work
 
-For each transaction, you will need to calculate a nonce that exceeds the target threshold of after concatenating it with the previous block's hash (or the account's public key if it's the first block) and hashing it afterwards. The minimum threshold for Banano currently is ff ff fe 00 00 00 00 00 for all block types (Nano initially had ff ff ff c0 00 00 00 00 which is 8 times more work on average, the nano number got increased in 2020 to: Send or change	0xfffffff800000000, Receive 0xfffffe0000000000). You can outsource work generation to a cluster of servers or the users if you want. For standard applications with low block volume, outsourcing is not necessary at the moment. Future versions of banano will use these values: Send or change 0xfffffff000000000, receive 0x0000000000000000. Node are prepared for that as of v23. 
+For each transaction, you will need to calculate a nonce that exceeds the target threshold of after concatenating it with the previous block's hash (or the account's public key if it's the first block) and hashing it afterwards. The minimum threshold for Banano currently is ff ff fe 00 00 00 00 00 for all block types (Nano initially had ff ff ff c0 00 00 00 00 which is 8 times more work on average, the nano number got increased in 2020 to: send or change	0xfffffff800000000, Receive 0xfffffe0000000000). You can outsource work generation to a cluster of servers or the users if you want. For standard applications with low block volume, outsourcing is not necessary at the moment. Future versions of banano will use these values: send or change 0xfffffff000000000, receive 0x0000000000000000. Node are prepared for that as of v23. 
 
 
 ## Files and directories + configuration
@@ -115,11 +115,12 @@ To avoid clashing with NANO nodes, the network sets a Banano header for each net
 
 For debugging with gdb:
 `cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_BUILD_TYPE=Debug -G "Unix Makefiles"`
-```apt install gdb
+
+`apt install gdb
 gdb
 (gdb) file ./bananode
 (gdb) run --daemon
-(gdb) bt```
+(gdb) bt`
 
 for debuggung with libbacktrace:
 `cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_BUILD_TYPE=Debug -DNANO_STACKTRACE_BACKTRACE=ON -G "Unix Makefiles"`
