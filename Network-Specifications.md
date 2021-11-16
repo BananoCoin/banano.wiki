@@ -14,8 +14,8 @@ For comparison, 1 nano/XNO is 10^30 RAW.
 
 Blocks with 1 RAW transaction size will be completely valid and will be processed by all nodes, but by default, wallets will not process _incoming_ transactions smaller than 1 Banano automatically, and some wallets are not intended to _send_ small fractions of Banano. The many digits could be used for data encoding for example. 
 
-The maximum initial supply is 2^128 RAW (340282366920938463463374607431768211455 RAW = 3 402 823 669 Banano) of which some are being burnt. So far, more than 307 million Banano were burnt. The burn account is ban_1burnbabyburndiscoinferno111111111111111111111111111aj49sw3w
-
+The maximum initial supply is 2^128 RAW (340282366920938463463374607431768211455 RAW = 3 402 823 669 Banano) of which some are being burnt. So far, more than 1.4 billion Banano were burnt. The burn account is ban_1burnbabyburndiscoinferno111111111111111111111111111aj49sw3w
+Market cap tracking sites typically use the API to determine current supply: `https://api.creeper.banano.cc/supply`. On november 11th, 2021 it returned: `{"circulating":1333964378.9289043,"uncirculating":585007255.1363083,"burned":1483852035.1347873,"total":1918971634.0652125}`
 
 ## Default ports
 
