@@ -97,7 +97,7 @@ cd banano_build
 
 git submodule update --init --force --recursive
 
-cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_BUILD_TYPE=Debug -DNANO_STACKTRACE_BACKTRACE=ON -DNANO_TEST=ON -G "Unix Makefiles"
+cmake -DBOOST_ROOT=/usr/local/boost/ -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON  -DCMAKE_BUILD_TYPE=Debug -DNANO_STACKTRACE_BACKTRACE=ON -DNANO_TEST=ON -G "Unix Makefiles"
 make bananode core_test rpc_test load_test slow_test
 ```
 
