@@ -69,13 +69,8 @@ git clone --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
 
 ```
-## check out V22.2 branch.
-git clone --branch v22.2 --recursive https://github.com/BananoCoin/banano.git banano_build
-```
-
-```
-## check out V23 branch.
-git clone --branch V23develop --recursive https://github.com/BananoCoin/banano.git banano_build
+## check out V24 branch.
+git clone --branch V24develop --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
 
 ### Building bananode
