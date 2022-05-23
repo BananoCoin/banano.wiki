@@ -70,7 +70,7 @@ git clone --recursive https://github.com/BananoCoin/banano.git banano_build
 
 ```
 ## check out V23.1 branch.
-git clone --branch V23.1 --recursive https://github.com/BananoCoin/banano.git banano_build
+git clone --branch v23.1 --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
 
 ```
