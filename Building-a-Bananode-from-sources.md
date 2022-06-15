@@ -64,17 +64,17 @@ cd ..
 
 ### Cloning the Bananode's git repository
 
-## check out master branch
+#### check out master branch
 ```bash
 git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
 ```
 
-## check out V23.3 branch.
+#### check out V23.3 branch.
 ```
 git clone --branch v23.3 --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
 
-## check out V24 branch.
+#### check out V24 branch.
 ```
 git clone --branch V24develop --recursive https://github.com/BananoCoin/banano.git banano_build
 ```
