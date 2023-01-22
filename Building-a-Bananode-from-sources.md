@@ -86,7 +86,7 @@ cd banano_build
 
 git submodule update --init --force --recursive
 
-cmake -DBOOST_ROOT=/usr/local/boost/ -G "Unix Makefiles"   
+cmake -G "Unix Makefiles"   
 make bananode   
 
 ```
