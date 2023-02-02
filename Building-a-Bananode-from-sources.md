@@ -307,6 +307,11 @@ data will be stored in ~/Library/Banano
 
 https://github.com/NanoTools/nanoNodeMonitor
 
+on ubuntu allow port 80
+```
+sudo ufw allow http
+```
+
 ```
 apt-get install ca-certificates apt-transport-https software-properties-common gnupg2 -y;
 add-apt-repository ppa:ondrej/php;
