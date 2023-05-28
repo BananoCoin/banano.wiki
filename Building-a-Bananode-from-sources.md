@@ -69,10 +69,20 @@ cd ..
 git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
 ```
 
-#### check out v24.1 branch.
+#### check out v25 branch.
 
 ```
-git clone --branch v24.1 --recursive https://github.com/BananoCoin/banano.git banano_build
+git clone --branch v25 --recursive https://github.com/BananoCoin/banano.git banano_build
+```
+
+NOTE: rocksdb needs to be updated or you get a compiler error
+The below code updates rocksdb to the v24 version of rocksdb:
+```
+cd banano_build
+cd rocksdb
+git checkout bf2c335184de16a3cc1787fa97ef9f22f7114238
+cd ..
+cd ..
 ```
 
 ### Building bananode
