@@ -78,13 +78,15 @@ git clone --branch v25 --recursive https://github.com/BananoCoin/banano.git bana
 NOTE: rocksdb needs to be updated or you get a compiler error
 The below code updates rocksdb to the v24 version of rocksdb:
 ```
-cd banano_build
-cd rocksdb
-git checkout bf2c335184de16a3cc1787fa97ef9f22f7114238
-cd ..
-cd flatbuffers
-git checkout 01834de25e4bf3975a9a00e816292b1ad0fe184b
-cd ..
+cd banano_build;
+cd submodules;
+cd rocksdb;
+git checkout bf2c335184de16a3cc1787fa97ef9f22f7114238;
+cd ..;
+cd flatbuffers;
+git checkout 01834de25e4bf3975a9a00e816292b1ad0fe184b;
+cd ..;
+cd ..;
 ```
 
 ### Building bananode
