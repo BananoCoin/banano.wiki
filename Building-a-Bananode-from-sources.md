@@ -68,8 +68,13 @@ cd ..
 ```bash
 git clone --recursive https://github.com/BananoCoin/banano.git banano_build   
 ```
+#### check out v25.1 branch
 
-#### check out v26.1 branch.
+```
+git clone --branch v25.1 --recursive https://github.com/BananoCoin/banano.git banano_build
+```
+
+#### check out v26.1 branch (EXPERIMENTAL).
 
 ```
 git clone --branch v26.1 --recursive https://github.com/BananoCoin/banano.git banano_build
